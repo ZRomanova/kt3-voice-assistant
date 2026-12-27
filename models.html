@@ -44,6 +44,38 @@ body>header #links button:not(.active):not(:hover){background:transparent!import
 .map .node .stripe{rx:7px}
 .map .edge path:not(.hit){stroke:#546f86}
 .map .edge:hover path:not(.hit),.map .edge.sel path:not(.hit){stroke:#00675e}
+#prAttrs[hidden],#attrsPane[hidden]{display:none!important}
+#present #prAttrs[aria-expanded=true]{background:#e2f6f1;color:#075d57}
+body.clean.physAttrs #pic g.node,body.clean.physAttrs #pic g.node *{pointer-events:auto;cursor:pointer}
+body.clean.physAttrs #pic .node.sel .bg{stroke:#00796b;stroke-width:3}
+body.attrOpen{--aw:clamp(332px,27vw,414px)}
+body.clean.attrOpen #frame{width:calc(100% - var(--aw))}
+body.clean.attrOpen #present{right:calc(var(--aw) + 10px);max-width:calc(100vw - var(--aw) - 20px);flex-wrap:wrap}
+#attrsPane{position:fixed;inset:0 0 0 auto;z-index:103;width:var(--aw);background:#f6fafb;border-left:1px solid #c7d9e2;padding:16px;display:flex;flex-direction:column;gap:10px;color:#1b344a;box-sizing:border-box}
+.apTop{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+#attrsClose{font-size:23px;padding:0 9px;min-height:32px;line-height:1;background:transparent;color:#365568;border:0}
+#attrsSelect{width:100%;min-height:39px;background:#fff;flex:none;font:600 15px Consolas,monospace}
+#attrsTitle{font-size:15px;line-height:1.45;color:#416076}
+#attrsTitle b{display:block;color:#07695e;font-size:16px}
+#attrsList{overflow:auto;min-height:0;overscroll-behavior:contain}
+.attrRows{display:grid;gap:7px;line-height:1.35}
+.attrCell{padding:9px 11px;background:white;border:1px solid #d6e3ea;border-radius:9px;overflow-wrap:anywhere}
+.attrCell .attName{color:#103d51;font:600 15px Consolas,monospace}
+.attrCell .attType{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;color:#526b7a;font-size:13px;margin:3px 0}
+.attType span:first-child{font-family:Consolas,monospace;color:#12695e}
+.attrCell .attDesc{font-size:14px;color:#304e62}
+.attrCell .attValue{display:block;font:600 14px/1.35 Consolas,monospace;color:#00665d;background:#e6f5f0;padding:4px 7px;border-radius:5px;margin-top:6px;white-space:pre-wrap}
+.attEmpty{font-size:15px;line-height:1.5;padding:12px;background:#fff;border:1px solid #d7e4ea;border-radius:9px}
+.attrBox{margin:12px 0}
+.attrBox summary{font-size:16px}
+body.clean.physAttrs #present{flex-wrap:wrap}
+@media(max-width:850px){
+ body.clean.attrOpen #frame{width:100%;height:52dvh}
+ body.clean.attrOpen #attrsPane{inset:52dvh 0 0;width:100%;border:0;border-top:1px solid #c7d9e2;padding:8px 12px;gap:5px}
+ body.clean.attrOpen #present{right:8px;bottom:calc(48dvh + 6px);max-width:calc(100vw - 16px)}
+ #attrsPane .apTop{font-size:16px}#attrsPane #attrsSelect{min-height:32px}
+ #attrsTitle b{display:inline;margin-right:8px}
+}
 #pic.keysonly .edge{visibility:hidden}
 #arrowMode[hidden],#prArrows[hidden]{display:none!important} #pic.keysonly .edge *{visibility:hidden!important} #pic .sampleval{fill:#00675e!important;font-weight:700}
 #prdemo[hidden]{display:none!important}
@@ -57,11 +89,16 @@ body>header #links button:not(.active):not(:hover){background:transparent!import
 <button id="backQ" hidden></button><div class="row"><button id="before" aria-label="Предыдущий элемент">‹</button><select id="items" aria-label="Выбрать связь или объект"></select><button id="after" aria-label="Следующий элемент">›</button></div>
 <div id="explain" aria-live="polite"></div></section></div></main>
 <dialog id="questions" aria-labelledby="questionsTitle"><div class="qhead"><h2 id="questionsTitle">Вопросы аналитика</h2><a id="openDash" href="index.html" target="_blank" rel="noopener" style="color:#00675e;font-weight:600;margin-left:auto;margin-right:10px">Дашборд ↗</a><button id="qClose">Закрыть ×</button></div><div class="qbody"><div id="qnav" role="group" aria-label="Шесть вопросов"></div><section id="qview" aria-live="polite"></section></div></dialog>
-<div id="present" role="group" aria-label="Управление показом"><button id="prprev" aria-label="Предыдущая схема">←</button><select id="prselect" aria-label="Схема для показа"></select><button id="prnext" aria-label="Следующая схема">→</button><button id="prArrows" hidden>Скрыть стрелки</button><button id="prdemo">К примеру</button><button id="prminus" aria-label="Уменьшить">−</button><button id="prfit">Вписать</button><button id="prplus" aria-label="Увеличить">+</button><button id="prexit">Выйти · Esc</button></div><dialog id="guide"><button id="close">Закрыть</button><h2>Как читать схему</h2><p>Данные синтетические. Имена и ситуации вымышлены. Отдельные профили показаны в проектной модели. Графики рассчитаны по исходной базе КТ 3.</p>
+<aside id="attrsPane" hidden aria-label="Неключевые поля">
+<div class="apTop"><strong>Неключевые поля</strong><button id="attrsClose" aria-label="Закрыть поля" title="Закрыть поля">×</button></div>
+<select id="attrsSelect" aria-label="Таблица для просмотра полей"></select>
+<div id="attrsTitle" aria-live="polite"></div><div id="attrsList" tabindex="0" aria-label="Список неключевых полей"></div>
+</aside>
+<div id="present" role="group" aria-label="Управление показом"><button id="prprev" aria-label="Предыдущая схема">←</button><select id="prselect" aria-label="Схема для показа"></select><button id="prnext" aria-label="Следующая схема">→</button><button id="prAttrs" hidden aria-controls="attrsPane" aria-expanded="false">Поля</button><button id="prArrows" hidden>Скрыть стрелки</button><button id="prdemo">К примеру</button><button id="prminus" aria-label="Уменьшить">−</button><button id="prfit">Вписать</button><button id="prplus" aria-label="Увеличить">+</button><button id="prexit">Выйти · Esc</button></div><dialog id="guide"><button id="close">Закрыть</button><h2>Как читать схему</h2><p>Данные синтетические. Имена и ситуации вымышлены. Отдельные профили показаны в проектной модели. Графики рассчитаны по исходной базе КТ 3.</p>
 <p>В разделе «Вопросы аналитика» выберите вопрос и нажмите на источник данных или на кнопку витрины. Вернуться можно кнопкой над списком связей.</p><p>«Скрыть пояснения» разворачивает схему на весь экран. Двигайте мышью для вызова панели. Стрелки переключают схемы, Esc возвращает пояснения.</p><p>Выберите схему в верхнем списке. Щёлкните по линии, подписи или прямоугольнику. Внизу или справа появится разбор. Те же элементы есть в списке над пояснением.</p>
 <p>На каждом фрагменте показаны основные связи. Версию инструкции для попытки определяет задача, а состав предметов — шаги карты. В физических таблицах отдельно хранятся версия при запуске и принадлежность предмета к карте при редактировании. Во фрагментах показаны связи, нужные для выбранной темы.</p><p><b>Стрелка</b> подсказывает, как читать фразу. Чтобы узнать количество, выберите один объект и посмотрите на число у противоположного конца линии. Для обратного вопроса поменяйте их местами.</p>
 <p><b>1</b> — ровно один. <b>0..1</b> — ноль или один. <b>0..*</b> — от нуля до любого количества. Петля означает, что одна запись связана с другой записью того же вида.</p>
-<p><b>Физическая модель.</b> PK отличает запись от других, FK связывает её с другой записью, NN требует заполнить поле. UNIQUE запрещает повтор указанной комбинации. В блоках со ссылкой поля раскрываются в другом фрагменте. На Ф8 показаны первичные и внешние ключи. Стрелки на Ф8 идут от основной таблицы к зависимой. В режиме «Пример» рядом с ключами показаны учебные значения. Полный состав таблицы доступен в карточке.</p>
+<p><b>Физическая модель.</b> PK отличает запись от других, FK связывает её с другой записью, NN требует заполнить поле. UNIQUE запрещает повтор указанной комбинации. В блоках со ссылкой поля раскрываются в другом фрагменте. На Ф8 и Ф9 стрелки идут от основной таблицы к зависимой. На схеме видны ключи. Нажмите на таблицу, чтобы открыть неключевые поля сбоку. В режиме «Пример» рядом с полями появятся учебные значения.</p>
 <p><b>Витрины.</b> В оранжевом блоке показано, что считаем. Голубые блоки позволяют группировать результат. Витрины реализованы как SQL-представления. PK и FK обозначают смысл ключей в расчёте.</p>
 <p>Масштаб меняют кнопки и колёсико. Тяните схему мышью или пальцем. «К выделению» приближает выбранный фрагмент. Клавиши ← и → перебирают элементы, Shift со стрелками меняет схемы.</p>
 <p class="muted">Модель описывает планирование и выполнение задач с голосовым помощником. Примеры и показатели основаны на учебных данных за 1–24 ноября 2026 года.</p></dialog>
@@ -96,6 +133,7 @@ window.onpointerup=window.onpointercancel=()=>{drag=null;frame.classList.remove(
 const getNode=k=>[...pic.querySelectorAll('g.node')].find(n=>g.ns[n.querySelector('title').textContent]===k);
 const svgNS='http://www.w3.org/2000/svg';
 function load(index,target='',back=false){
+ attrShown=false;
  const prev=ix+':'+(curr||'');ix=(index+G.length)%G.length;g=G[ix];from=back?prev:'';choice.value=ix;switcher.value=ix;
  [...$('links').children].forEach((b,j)=>{b.classList.toggle('active',groupOf(g)===j);b.setAttribute('aria-pressed',String(groupOf(g)===j))});
  pic.innerHTML=g.svg;let box=pic.firstElementChild.viewBox.baseVal;w=box.width;h=box.height;pic.style.width=w+'px';pic.style.height=h+'px';
@@ -142,16 +180,67 @@ function edgeView(e){
  return out+'<div class="dest">'+links+'</div>';
 }
 const types={text:'текст',uuid:'уникальный идентификатор',integer:'целое число',boolean:'да или нет',timestamptz:'дата и время с учётом часового пояса',date:'дата',time:'время',jsonb:'структурированные данные'};
+const attrExamples={"app_user":{"last_name":"А. / И. / О.","first_name":"Анна / Иван / Олег","phone":"NULL","role":"mentor/mentee/duty","time_zone":"Europe/Moscow","is_active":"true"},"mentor":{},"mentee":{},"mentor_assignment":{"is_primary":"true","start_date":"2026-12-01","end_date":"NULL"},"mentee_settings":{"check_mode":"voice","speech_rate":"0","pause_length":"2","reminder_repeats":"3","min_detail_level":"2","max_detail_level":"3","adaptation_allowed":"true","notes":"NULL"},"duty_shift":{"starts_at":"15.12 08:00","ends_at":"15.12 20:00"},"day_template":{"name":"Будний день","day_type":"weekday"},"template_task":{"title":"Приготовить салат","start_time":"13:00","duration":"30","place":"Кухня"},"schedule_task":{"title":"Приготовить салат","place":"Кухня","planned_start":"15.12 13:00","planned_end":"15.12 13:30","status":"readinessCheck","actual_start":"15.12 13:02","actual_end":"NULL","reminder_count":"1","hazard_approved":"false","mentor_comment":"NULL"},"tech_card":{"code":"SALAD","title":"Овощной салат","version":"2","status":"published","is_hazardous":"false"},"card_step":{"order":"5","text":"Заправить салат","complexity":"2","time_limit":"120","pictogram":"NULL"},"step_wording":{"detail_level":"2","text":"Добавь сметану"},"card_item":{"kind":"material","name":"Сметана","quantity":"50 г","is_required":"true","can_be_omitted":"false","pictogram":"NULL"},"substitute":{"name":"Йогурт","note":"NULL","order":"1"},"emergency_type":{"code":"SMOKE","name":"Задымление","key_phrases":"Вижу дым","instruction":"Позови на помощь","is_critical":"true"},"praise_phrase":{"text":"Отлично!","occasion":"Шаг завершен"},"step_item":{},"task_execution":{"started_at":"15.12 13:02","updated_at":"15.12 13:03","llm_call_count":"0","device":"Планшет"},"item_check_result":{"result":"absent","substitute":"NULL","substitute_source":"NULL","substitute_safe":"NULL","checked_at":"15.12 13:02"},"log_event":{"type":"difficulty","occurred_at":"15.12 13:03","channel":"voice","utterance":"Помоги выбрать","interpreter_output":"NULL","detail_level":"NULL","speech_rate":"NULL","pause_length":"NULL","praise":"NULL","step_duration":"NULL"},"notification":{"type":"difficulty","is_urgent":"false","text":"Иван просит помощи","created_at":"15.12 13:03","delivered_at":"15.12 13:03","read_at":"NULL"},"prompt_template":{"key":"INTERPRET","purpose":"interpretation"},"prompt_version":{"number":"2","text":"Определи ответ","created_at":"12.12 09:00","is_active":"true"}};
+let attrShown=false;
+const supportsAttrs=()=>g.code==='Ф8'||g.code==='Ф9';
+const escAttr=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function attrRows(k){
+ const rows=T[k].filter(l=>!l.startsWith('UNIQUE')&&!/ (PK|FK)\b/.test(l));
+ const cells=rows.map(l=>{
+  const [col,def]=l.split(' : '), [type,...flags]=def.split(' ');
+  const val=attrExamples[k][col];
+  const sample=demoMode?'<span class="attValue">'+(val==='NULL'?'NULL · нет значения':escAttr(val))+'</span>':'';
+  return '<div class="attrCell"><div class="attName">'+escAttr(col)+'</div><div class="attType"><span>'+escAttr(type)+'</span><span>'+(flags.includes('NN')?'Обязательное':'Необязательное')+'</span></div><div class="attDesc">'+escAttr(W[col])+'</div>'+sample+'</div>'
+ }).join('');
+ const body=cells?'<div class="attrRows">'+cells+'</div>':'<div class="attEmpty">В этой таблице только ключевые поля.</div>';
+ return {count:rows.length,body}
+}
+function displayAttrs(reset=true){
+ const available=clean&&supportsAttrs(),visible=available&&attrShown;
+ document.body.classList.toggle('physAttrs',available);
+ document.body.classList.toggle('attrOpen',visible);
+ $('attrsPane').hidden=!visible;
+ $('prAttrs').hidden=!supportsAttrs();
+ $('prAttrs').textContent=visible?'Скрыть поля':'Поля';
+ $('prAttrs').setAttribute('aria-expanded',String(visible));
+ if(!visible)return;
+ const selector=$('attrsSelect'),list=$('attrsList');
+ if(selector.dataset.graph!==g.code){
+  selector.replaceChildren(...Object.keys(g.ns).sort().map(k=>new Option(k,k)));
+  selector.dataset.graph=g.code;
+ }
+ selector.value=curr;
+ const rows=attrRows(curr),scroll=reset?0:list.scrollTop;
+ $('attrsTitle').innerHTML='<b>'+escAttr(N[curr])+'</b>Полей без PK и FK · '+rows.count+(demoMode?' · Учебный пример':'');
+ list.innerHTML=rows.body;list.scrollTop=scroll
+}
+function showAttrs(key){
+ attrShown=true;
+ select(key);fit();showTools()
+}
+function closeAttrs(){
+ attrShown=false;displayAttrs();highlight();fit();showTools()
+}
+$('attrsClose').onclick=closeAttrs;
+$('prAttrs').onclick=()=>attrShown?closeAttrs():showAttrs(g.ns[curr]?curr:'schedule_task');
+$('attrsSelect').onchange=e=>showAttrs(e.target.value);
 function nodeView(k){
  let logical=groupOf(g)===0,mart=groupOf(g)===2;
  let out='<h2>'+N[k]+(logical?'':' · '+code(k))+'</h2><p>'+(g.notes?.[k]||I[k])+'</p>';
- if(g.code==='Ф9')out+='<p class="note">Здесь показаны только ключи, которые нужны для связей на этой схеме. В примере задача Z1 принадлежит Ивану, а попытка A1 ссылается на неё через task_id.</p>';
+ if(supportsAttrs()){
+  const rows=attrRows(k);
+  out+='<details class="attrBox" open><summary>Неключевые поля · '+rows.count+'</summary>'+rows.body+'</details>';
+ }
+ if(g.code==='Ф9')out+='<p class="note">На схеме показаны ключи для основных связей. В примере задача Z1 принадлежит Ивану, а попытка A1 ссылается на неё через task_id.</p>';
  if(!g.notes&&(logical||mart)&&X[k])out+='<p class="note"><b>Учебные данные.</b> '+X[k]+'</p>';
- if(g.code==='Ф8')out+='<p class="note">«Пример» показывает учебные значения ключей. U1, U2 и U3 — отдельные записи Анны, Ивана и Олега. Иван готовит салат по задаче Z1. В попытке A1 поле task_id указывает на Z1. Для просмотра полей раскройте список ниже.</p>';if(!logical&&!mart&&getNode(k).textContent.includes('ссылка на другой'))out+='<p class="note">Блок ссылается на таблицу из другого фрагмента. Все её поля можно посмотреть здесь.</p>';
+ if(g.code==='Ф8')out+='<p class="note">«Пример» показывает учебные значения полей. U1, U2 и U3 — отдельные записи Анны, Ивана и Олега. Иван готовит салат по задаче Z1. В попытке A1 поле task_id указывает на Z1.</p>';if(!logical&&!mart&&getNode(k).textContent.includes('ссылка на другой'))out+='<p class="note">Блок ссылается на таблицу из другого фрагмента. Все её поля можно посмотреть здесь.</p>';
  out+='<div class="dest">'+other(k)+'</div>';
  if(!logical){
+ let keyCount=0;
  let fieldlist=T[k].map((line,i)=>{
+ if(supportsAttrs()&&!line.startsWith('UNIQUE')&&!/ (PK|FK)\b/.test(line))return '';
  if(g.keys&&!g.keys[k].includes(line.split(' : ')[0]))return '';
+ keyCount++;
  let [nm,t]=line.split(' : '),txt=W[nm],pk=line.includes(' PK'),ref=line.includes(' FK'),req=line.includes(' NN');
  if(line.startsWith('UNIQUE'))txt='Такое сочетание заполненных значений нельзя повторить.';
  else if(!mart){
@@ -163,7 +252,7 @@ function nodeView(k){
  }
  return '<button class="'+(field===nm?'focusfield':'')+'" data-cmd="field:'+i+'">'+code(line)+txt+'</button>'
  }).join('');
- out+='<details '+(field||mart?'open':'')+'><summary>'+(g.keys?'Ключи на схеме · '+g.keys[k].length:'Поля и обозначения · '+T[k].length)+'</summary><div class="fields">'+fieldlist+'</div></details>';
+ out+='<details '+(field||mart?'open':'')+'><summary>'+(g.keys?'Ключи на схеме · '+g.keys[k].length:g.code==='Ф8'?'Ключи и ограничения · '+keyCount:'Поля и обозначения · '+T[k].length)+'</summary><div class="fields">'+fieldlist+'</div></details>';
  }
  if(!mart){
  const details=G[byCode('Ф8')].ns[k]?Object.entries(FK).filter(([id,[child,col,parent]])=>child===k&&!g.edges.some(e=>e.j===Number(id))):[];
@@ -176,7 +265,7 @@ function nodeView(k){
 }
 function highlight(){
  pic.querySelectorAll('.sel,.act').forEach(x=>x.classList.remove('sel','act'));
- if(clean){active=[];return}
+ if(clean){active=[];if(attrShown&&supportsAttrs()&&g.ns[curr])getNode(curr).classList.add('sel');return}
  let e=g.edges.find(e=>e.e===curr);
  active=e?[getNode(e.a),getNode(e.b),$(e.e)]:[getNode(curr)];
  active.forEach(el=>el.classList.add('sel'));
@@ -184,13 +273,20 @@ function highlight(){
  if(!e&&field)getNode(curr).querySelectorAll('text').forEach(t=>{if(t.textContent.split(' : ')[0]===field)t.classList.add('act')})
 }
 function select(k,f=''){
- curr=k;items.value=k;field=f;highlight();let e=g.edges.find(e=>e.e===k);
+ curr=k;items.value=k;field=f;displayAttrs();highlight();let e=g.edges.find(e=>e.e===k);
  ex.innerHTML=(e?edgeView(e):nodeView(k))+(from?'<div class="dest">'+btn('↩ Вернуться к предыдущей схеме','return:'+from)+'</div>':'');
  $('panel').scrollTop=0;
  if(field&&ex.querySelector('.focusfield')){let b=ex.querySelector('.focusfield'),pa=$('panel');if(pa.scrollHeight>pa.clientHeight)pa.scrollTop+=b.getBoundingClientRect().top-pa.getBoundingClientRect().top-105}
  refreshQ();if(mode==='focus'&&!clean)focusPart()
 }
-pic.onclick=e=>{if(block||clean)return;let t=e.target.closest('g.node,g.edge');if(!t)return;let k=t.dataset.id,s=e.target.textContent.split(' : ')[0];select(k,T[k]?.some(l=>l.split(' : ')[0]===s)&&groupOf(g)!==0?s:'')};
+pic.onclick=e=>{
+ if(block)return;
+ if(clean){
+  const node=e.target.closest('g.node');
+  if(node&&supportsAttrs())showAttrs(node.dataset.id);
+  return
+ }
+ let t=e.target.closest('g.node,g.edge');if(!t)return;let k=t.dataset.id,s=e.target.textContent.split(' : ')[0];select(k,T[k]?.some(l=>l.split(' : ')[0]===s)&&groupOf(g)!==0?s:'')};
 ex.onclick=e=>{let b=e.target.closest('button');if(!b)return;let [action,id,k]=b.dataset.cmd.split(':');
  if(action==='pick')select(id);
  else if(action==='field'){let s=T[curr][+id].split(' : ')[0],rel=g.edges.find(e=>e.b===curr&&FK[e.j]?.[1]===s);if(rel)select(rel.e);else select(curr,s)}
@@ -258,7 +354,7 @@ function showTools(){
 document.addEventListener('pointermove',showTools);document.addEventListener('pointerdown',showTools);
 present.onpointerleave=()=>{if(present.contains(document.activeElement))document.activeElement.blur();showTools()};
 function cleanView(yes){
- clean=yes;document.body.classList.toggle('clean',yes);
+ clean=yes;document.body.classList.toggle('clean',yes);attrShown=false;displayAttrs();
  $('hide').setAttribute('aria-pressed',String(yes));document.activeElement?.blur();highlight();fit();requestAnimationFrame(fit);
  if(yes){showTools();window.scrollTo(0,0)}else{clearTimeout(timer);$('hide').focus({preventScroll:true})}
 }
@@ -279,7 +375,7 @@ $('prminus').onclick=()=>zoom(1/1.3);$('prplus').onclick=()=>zoom(1.3);$('prfit'
 $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
 document.onkeydown=e=>{
  if(qdialog.open){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();question((qi+(e.key==='ArrowRight'?1:5))%6)}return}
- if(clean&&e.key==='Escape'){endShow();return}
+ if(clean&&e.key==='Escape'){if(attrShown)closeAttrs();else endShow();return}
  if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey||$('guide').open)return;
  if(clean&&['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')fit();else zoom(e.key==='-'?1/1.3:1.3);return}
  let dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir){e.preventDefault();if(e.shiftKey||clean)load(ix+dir);else step(dir)}
@@ -331,9 +427,16 @@ function swapLabels(){
  if(b.height>56){draw(N[k],cy-11,16,'#405669');draw(label,cy+11,19,'#00594e')}else draw(label,cy,14,'#00594e');
  });
 }
-pairBtns.forEach((b,i)=>b.onclick=()=>{demoMode=!!i;swapLabels()});
+function updateExample(){
+ swapLabels();
+ if(!supportsAttrs())return;
+ if(clean){displayAttrs(false);return}
+ const box=ex.querySelector('.attrBox');
+ if(box){const scroll=$('panel').scrollTop,open=box.open;select(curr,field);ex.querySelector('.attrBox').open=open;$('panel').scrollTop=scroll}
+}
+pairBtns.forEach((b,i)=>b.onclick=()=>{demoMode=!!i;updateExample()});
 $('arrowMode').onclick=$('prArrows').onclick=()=>{if(g.code==='Ф9')showShortFK=!showShortFK;else showFK=!showFK;swapLabels()};
-$('prdemo').onclick=()=>{demoMode=!demoMode;swapLabels()};
+$('prdemo').onclick=()=>{demoMode=!demoMode;updateExample()};
 $('toDash').href=$('openDash').href;
 const firstSlide=byCode(location.hash.slice(1).toLowerCase().replace(/^l/,'Л').replace(/^f/,'Ф'));
 load(firstSlide>=0?firstSlide:location.hash==='#profiles'?byCode('Д5'):demoMode?3:0);
